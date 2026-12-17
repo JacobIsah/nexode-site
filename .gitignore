@@ -4,3 +4,4 @@ node_modules/
 .env
 deploy/bundle.*
 *.log
+deploy/patch.json
