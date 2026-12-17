@@ -1,0 +1,57 @@
+# nexodeschools.com: one Cloudflare Worker, no build step.
+# Deploy:  npx wrangler deploy        (secrets are NOT in this file; see README)
+name = "nexode-site"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+no_bundle = true
+find_additional_modules = true
+base_dir = "src"
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "nexodeschools.com", custom_domain = true },
+  { pattern = "www.nexodeschools.com", custom_domain = true },
+]
+
+# All .js files in src/ are uploaded as ES modules (worker.js imports the rest).
+[[rules]]
+type = "ESModule"
+globs = ["**/*.js"]
+
+# Images and fonts are imported as binary data modules.
+[[rules]]
+type = "Data"
+globs = ["**/*.webp", "**/*.png", "**/*.jpg", "**/*.woff2"]
+fallthrough = false
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+[vars]
+NOTIFY_FROM = "website@nexodeschools.com"
+NOTIFY_TO = "isahjacob0@gmail.com"
+PAYSTACK_PUBLIC_KEY = "pk_live_42428cc46792287b05fe8549a67bd3e89059b2db"  # public key, safe in code
+TURNSTILE_SITE_KEY = "0x4AAAAAAGxof9G32KJDp1n5"                         # public site key
+
+[[kv_namespaces]]
+binding = "WA"
+id = "3d203e55ce36482981dbb427b6d5c1e3"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nexode-db"
+database_id = "0b9e354d-ba48-41ce-bcdf-51e18b78363d"
+
+[[send_email]]
+name = "MAILER"
+destination_address = "isahjacob0@gmail.com"
+
+# Secrets, set once in the Cloudflare dashboard or with `npx wrangler secret put NAME`.
+# They stay on Cloudflare and are kept on every deploy:
+#   PAYSTACK_SECRET_KEY, TURNSTILE_SECRET, WA_TOKEN, WA_VERIFY_TOKEN, WA_APP_SECRET, ADMIN_PASSWORD

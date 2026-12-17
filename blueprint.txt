@@ -1,0 +1,443 @@
+NEXODE
+
+WEBSITE STRUCTURE
+& CONTENT BLUEPRINT
+
+A practical sitemap, page-by-page content plan,
+user journeys and implementation requirements
+
+Website: nexodeschools.com
+Brand tagline: Learn. Build. Transform.
+Prepared: December 2026
+
+1. Purpose and Website Direction
+
+The NEXODE website should present one clear parent brand with two distinct business divisions. Visitors should quickly understand whether they want to learn technology skills through NEXODE Academy or engage NEXODE Lab to build a digital product or solution.
+
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Brand unit              Primary purpose                                                                      Main audience                                                                Primary action
+  ----------------------- ------------------------------------------------------------------------------------ ---------------------------------------------------------------------------- --------------------------------
+  NEXODE (parent brand)   Introduce the organisation and route visitors to the right division.                 All visitors, partners and prospective clients.                              Explore Academy or Explore Lab
+
+  NEXODE Academy          Deliver practical technology education, training, courses and learning programmes.   Students, graduates, beginners, career switchers, professionals and teams.   View Programmes / Enrol
+
+  NEXODE Lab              Design and build websites, applications and software solutions.                      Businesses, founders, organisations and individuals with project needs.      Start a Project
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+The website should communicate practical learning, credible delivery, clear outcomes and reliable digital solutions. Avoid unsupported claims about accreditation, partnerships, client results or employment outcomes.
+
+2. Brand and Design Direction
+
+-   Parent brand: NEXODE.
+
+-   Tagline: Learn. Build. Transform.
+
+-   Primary colours: deep blue #0A2463 and bright blue #0077FF. Use white or a soft neutral background for readability; teal may be used sparingly as an accent.
+
+-   Visual style: modern, clean, technology-focused, professional and accessible. Avoid excessive gradients, glow effects, clutter and unnecessary animation.
+
+-   Use a consistent parent-brand header and footer, while giving Academy and Lab distinct page messaging and visual cues.
+
+-   Domain: https://nexodeschools.com. Social handle supplied: @nexodehq.
+
+3. Recommended Sitemap
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------
+  Level             Page                     Suggested URL                                Purpose
+  ----------------- ------------------------ -------------------------------------------- -----------------------------------------------------------
+  Main              Home                     /                                            Introduce NEXODE and route users to Academy or Lab.
+
+  Main              About NEXODE             /about                                       Explain the organisation, mission, values and structure.
+
+  Academy           Academy Overview         /academy                                     Explain the learning offer and who it serves.
+
+  Academy           Programmes               /academy/programmes                          List available, upcoming and closed programmes.
+
+  Academy           Data Analyst Launchpad   /academy/programmes/data-analyst-launchpad   Flagship programme detail and enrolment.
+
+  Academy           AI for Work              /academy/programmes/ai-for-work              Programme detail and enrolment.
+
+  Academy           Python Foundations       /academy/programmes/python-foundations       Programme detail and enrolment.
+
+  Academy           How Learning Works       /academy/how-learning-works                  Explain delivery, support, projects and assessment.
+
+  Academy           Student Login            /login                                       Learner access, if an LMS is active.
+
+  Lab               Lab Overview             /lab                                         Introduce the software and digital solutions division.
+
+  Lab               Services                 /lab/services                                Describe the services the team can reliably deliver.
+
+  Lab               Projects / Portfolio     /lab/projects                                Show selected work and case studies.
+
+  Lab               Start a Project          /lab/start-a-project                         Collect project enquiries.
+
+  Shared            Resources                /resources                                   Publish articles, guides, tutorials and useful resources.
+
+  Shared            Contact                  /contact                                     Provide general enquiries and contact routes.
+
+  Shared            FAQ                      /faq                                         Answer common Academy and Lab questions.
+
+  Legal             Privacy Policy           /privacy-policy                              Explain personal-data handling.
+
+  Legal             Terms                    /terms                                       Set website and service terms.
+
+  Legal             Refund Policy            /refund-policy                               Explain payment, cancellation and refund conditions.
+  ---------------------------------------------------------------------------------------------------------------------------------------------------
+
+4. Main Navigation
+
+Recommended desktop navigation:
+
+-   Home
+
+-   Academy (dropdown: Overview, Programmes, How Learning Works)
+
+-   Lab (dropdown: Overview, Services, Projects)
+
+-   Resources
+
+-   About
+
+-   Contact
+
+-   Primary call-to-action: Enrol Now or Explore Programmes. On Lab pages, use Start a Project.
+
+If an LMS is active, add Student Login as a clear utility link. On mobile, use a compact menu with visible primary calls to action.
+
+5. Homepage Structure
+
+5.1 Hero section
+
+-   Headline: “Learn. Build. Transform.”
+
+-   Supporting message: “Practical technology education and digital solutions for people and organisations ready to move forward.”
+
+-   Primary CTA: Explore NEXODE Academy.
+
+-   Secondary CTA: Explore NEXODE Lab.
+
+-   Use a simple visual that communicates learning and building without making the page feel crowded.
+
+5.2 Two-division gateway
+
+  --------------------------------------------------------------------------------------------------------------------------------------------------------
+  Card                    Suggested message                                                                                        CTA
+  ----------------------- -------------------------------------------------------------------------------------------------------- -----------------------
+  NEXODE Academy          Learn practical technology skills through guided programmes, hands-on projects and structured support.   Explore Academy
+
+  NEXODE Lab              Turn ideas and business needs into useful websites, applications and software solutions.                 Explore Lab
+  --------------------------------------------------------------------------------------------------------------------------------------------------------
+
+5.3 Featured programmes
+
+-   Show three featured programmes: Data Analyst Launchpad, AI for Work and Business, and Python Programming Foundations.
+
+-   Each card should show programme title, concise outcome, delivery mode, duration, current status and a View Programme link.
+
+-   Only display price, dates, duration and availability when confirmed and current.
+
+5.4 Lab services preview
+
+-   Preview only services NEXODE Lab is ready and able to deliver.
+
+-   Suggested categories: website design and development; web application development; custom software; API and systems integration; maintenance and technical support.
+
+-   Link to the full Services page and Start a Project page.
+
+5.5 Trust and proof
+
+-   Show real learner feedback, completed projects, case studies and instructor information only with permission and accurate context.
+
+-   Explain the learning approach and project process.
+
+-   Do not invent testimonials, client logos, learner numbers, certifications or performance statistics.
+
+5.6 Resources and closing CTA
+
+-   Feature recent tutorials, articles, guides or learning resources.
+
+-   End with two clear routes: Find a Programme and Discuss a Project.
+
+6. NEXODE Academy Page Structure
+
+6.1 Academy overview
+
+-   Who the Academy serves and the problems its programmes address.
+
+-   Learning philosophy: practical, guided, project-based and outcome-oriented.
+
+-   Programme categories and featured programmes.
+
+-   How learning works: recorded lessons, live sessions where applicable, guided practice, assignments, projects, feedback and learner support.
+
+-   Clear link to programme catalogue and learner login, if available.
+
+6.2 Programme catalogue
+
+-   Provide filters or categories only if there are enough programmes to justify them.
+
+-   Each programme should have a status: Enrolling, Upcoming, In Progress or Closed.
+
+-   Each card should show title, short description, level, format, duration and a link to details.
+
+-   Do not show outdated enrolment dates or unavailable payment links.
+
+6.3 Reusable programme detail page
+
+1.  Programme title and a clear, specific outcome statement.
+
+2.  Who the programme is for and any prerequisites.
+
+3.  Skills and tools learners will practise.
+
+4.  Curriculum or module outline.
+
+5.  Delivery format, schedule, duration and expected weekly commitment.
+
+6.  Projects, assignments, assessment and feedback arrangements.
+
+7.  Instructor profile and relevant experience.
+
+8.  Certificate details, including issuer and any conditions.
+
+9.  Fees, payment options, refund/cancellation terms and enrolment deadline.
+
+10. Frequently asked questions and a prominent Enrol Now CTA.
+
+6.4 Initial programme priorities
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Programme                        Role on the website                        Core content to clarify
+  -------------------------------- ------------------------------------------ ------------------------------------------------------------------------------------------------
+  Data Analyst Launchpad           Flagship Academy programme.                Python, SQL, Power BI, practical projects, duration, schedule, assessment and learner support.
+
+  AI for Work and Business         Practical productivity and AI programme.   AI tools, prompting, document workflows, spreadsheet use and responsible automation.
+
+  Python Programming Foundations   Entry-level programming pathway.           Programming fundamentals, practice exercises, projects and progression options.
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+7. NEXODE Lab Page Structure
+
+7.1 Lab overview
+
+-   Explain what NEXODE Lab builds and the kinds of problems it solves.
+
+-   Identify the clients or organisations served.
+
+-   Show a simple delivery process: Discover → Plan → Design → Build → Test → Launch → Support.
+
+-   Link to Services, Projects and Start a Project.
+
+7.2 Services page
+
+-   Create a separate section for each confirmed service.
+
+-   For each service, explain the problem addressed, likely deliverables, typical process and how to enquire.
+
+-   Do not list technologies or capabilities that the team cannot currently support.
+
+7.3 Projects and case studies
+
+-   Use real work only, with permission to display the project and client identity.
+
+-   Each case study should include: client or project context, challenge, solution, scope, technologies where relevant, screenshots and outcome.
+
+-   If there is no public portfolio yet, use clearly labelled internal demos or concept projects; never present concepts as paid client work.
+
+7.4 Start a Project enquiry form
+
+-   Required: name, email or preferred contact, project type and project brief.
+
+-   Optional: organisation, phone/WhatsApp, target timeline, estimated budget and reference links.
+
+-   Include consent to be contacted and a short privacy notice.
+
+-   After submission, show a confirmation message and explain the expected response process.
+
+8. Shared Pages
+
+8.1 About NEXODE
+
+-   Explain the parent organisation and why Academy and Lab exist as separate divisions.
+
+-   Include mission, vision, values, leadership/team profiles and a concise organisation story.
+
+-   Keep Academy education messaging and Lab delivery messaging distinct.
+
+8.2 Contact
+
+-   Separate general enquiries, Academy enquiries and Lab project enquiries.
+
+-   Display only verified email addresses, phone numbers, office locations and social links.
+
+-   Use a confirmation message after successful form submission.
+
+8.3 FAQ
+
+-   Organise questions into Academy, Programmes, Payments, Student Access, Lab Services and General Enquiries.
+
+-   Keep answers aligned with current programme and service policies.
+
+8.4 Legal and policy pages
+
+-   Privacy Policy: data collected, purpose, retention, sharing, user rights and contact route.
+
+-   Terms: acceptable use, website content and applicable service terms.
+
+-   Refund/Cancellation Policy: eligibility, deadlines, process and exceptions.
+
+-   Publish policies that have been reviewed and reflect actual business practices.
+
+9. Payment and Enrolment Journey
+
+Important existing constraint: Paystack is already integrated into nexodeschools.com. Retain and improve the current integration; do not replace it or rebuild checkout as part of this website restructure unless a technical audit establishes a specific need.
+
+11. Visitor opens a programme page and reviews the fee, schedule, delivery format and policies.
+
+12. Visitor selects Enrol Now. The site passes the correct programme and amount to the existing Paystack checkout.
+
+13. Paystack processes the transaction and returns the visitor to an appropriate confirmation or status page.
+
+14. The system verifies the transaction securely on the server before granting paid access.
+
+15. The learner receives a confirmation message with next steps, programme details and LMS access or joining instructions.
+
+16. The payment reference is linked to the learner and programme for reconciliation and support.
+
+Technical and operational checks:
+
+-   Test successful, cancelled, failed and pending transactions.
+
+-   Test repeated callbacks and prevent duplicate enrolments.
+
+-   Do not rely only on a browser redirect to confirm payment; verify transaction status server-side.
+
+-   Store the transaction reference and associate it with the correct learner and programme.
+
+-   Show refund, cancellation and instalment terms before payment.
+
+-   Never request a learner's card number, PIN or one-time password through staff messages.
+
+-   Audit the current implementation before changing it; the exact existing integration architecture has not been confirmed in this blueprint.
+
+10. Functional and Technical Requirements
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Area                                Requirement
+  ----------------------------------- -------------------------------------------------------------------------------------------------------------------------
+  Responsive design                   Mobile-first layouts that work across phones, tablets and desktop.
+
+  Content management                  Authorised staff should be able to update programme details, resources, FAQs and portfolio content.
+
+  Forms                               Validate submissions, protect against spam and route enquiries to the right team.
+
+  Payments                            Preserve the current Paystack integration and securely verify payment status.
+
+  Learner access                      Connect to the existing LMS or provide clear joining instructions; do not advertise a login feature before it is ready.
+
+  SEO                                 Unique page titles, meta descriptions, clean URLs, headings, sitemap and appropriate structured data.
+
+  Analytics                           Track programme views, enrolment CTA clicks, checkout starts, completed enrolments and Lab enquiries.
+
+  Accessibility                       Readable contrast, keyboard navigation, descriptive links, alt text and properly labelled forms.
+
+  Security                            HTTPS, secure authentication, input validation, access controls, backups and timely updates.
+
+  Performance                         Optimised images, limited scripts, caching and fast mobile loading.
+
+  Privacy                             Collect only necessary information and explain how enquiry and learner data is used.
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+11. Key User Journeys
+
+Journey A — Prospective learner
+
+17. Arrives on the homepage.
+
+18. Chooses NEXODE Academy.
+
+19. Browses programmes and opens a programme detail page.
+
+20. Reviews outcomes, curriculum, schedule, fees and policies.
+
+21. Selects Enrol Now and completes payment through the existing Paystack checkout.
+
+22. Receives verified confirmation and learner access or joining instructions.
+
+Journey B — Business seeking a solution
+
+23. Arrives on the homepage.
+
+24. Chooses NEXODE Lab.
+
+25. Reviews services and relevant projects.
+
+26. Opens Start a Project and submits the enquiry.
+
+27. Receives confirmation and is contacted through the stated process.
+
+Journey C — Returning learner
+
+28. Uses Student Login if the LMS is active.
+
+29. Accesses enrolled learning materials, assignments and announcements.
+
+30. Finds support and programme contact information easily.
+
+12. Suggested Footer Structure
+
+-   NEXODE: short description and tagline.
+
+-   Academy: Overview, Programmes, How Learning Works, Student Login (if active).
+
+-   Lab: Overview, Services, Projects, Start a Project.
+
+-   Resources: Articles, Guides, Tutorials.
+
+-   Company: About, Contact, FAQ.
+
+-   Legal: Privacy Policy, Terms, Refund Policy.
+
+-   Social links and verified contact information.
+
+-   Copyright notice.
+
+13. Implementation Roadmap
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Phase                             Scope                                                                                             Completion checks
+  --------------------------------- ------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------
+  1. Foundation                     Audit current site; confirm brand architecture; build homepage, About and Contact.                Visitors can understand NEXODE and navigate to either division.
+
+  2. Academy                        Build Academy overview, programme catalogue, flagship programme pages and learning information.   Programme content is accurate and enrolment path works.
+
+  3. Payments and learner journey   Audit existing Paystack integration; improve confirmation, verification and learner onboarding.   Success, failure, cancellation, pending and duplicate cases are tested.
+
+  4. Lab                            Build Lab overview, confirmed services, portfolio and project enquiry form.                       Enquiries are validated, routed and acknowledged.
+
+  5. Trust and resources            Publish FAQs, policies, resources and real proof points.                                          All claims and policies are reviewed and accurate.
+
+  6. Launch optimisation            SEO, analytics, accessibility, performance, backups and security review.                          Critical journeys pass testing on mobile and desktop.
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+14. Content and Decisions Needed Before Launch
+
+-   Confirm official contact email, phone/WhatsApp, business address (if to be published) and social links.
+
+-   Confirm programme prices, duration, dates, delivery format, enrolment status and refund terms.
+
+-   Confirm whether an LMS is currently active and what learner access process it supports.
+
+-   Audit the existing Paystack integration and document its current success, failure and webhook handling.
+
+-   Confirm which Lab services are currently deliverable and select portfolio projects that can be shown publicly.
+
+-   Approve About-page mission, vision, values and team biographies.
+
+-   Review privacy, terms and refund policies against actual business operations.
+
+-   Prepare real images, programme graphics, instructor photos and approved testimonials.
+
+15. Final Recommended Website Principle
+
+NEXODE should feel like one coherent organisation with two clear ways to work with it: learn through NEXODE Academy or build through NEXODE Lab. Every page should help visitors understand the offer, trust the organisation and take one clear next step.
