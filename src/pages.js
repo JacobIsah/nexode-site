@@ -10,7 +10,7 @@ import { postCards } from "./resources.js";
 const ORG_LD = {
   "@context": "https://schema.org", "@type": "Organization", name: "NEXODE", legalName: SITE.legalName, url: SITE.url,
   logo: `${SITE.url}/assets/icon-512.png`, email: SITE.email, slogan: SITE.tagline,
-  sameAs: ["https://instagram.com/nexode_hq", "https://facebook.com/nexodehq", "https://www.tiktok.com/@nexodehq"],
+  sameAs: ["https://instagram.com/nexode_hq", "https://facebook.com/nexodehq", "https://www.tiktok.com/@nexodehq", "https://www.youtube.com/channel/UCHVdFM9Jx0Gk3l7tbF8rDXw"],
   department: [{ "@type": "EducationalOrganization", name: "NEXODE Academy", url: `${SITE.url}/academy` }, { "@type": "Organization", name: "NEXODE Labs", url: `${SITE.url}/labs` }],
 };
 const crumbLd = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([h, t], i) => ({ "@type": "ListItem", position: i + 1, name: t, item: SITE.url + h })) });
@@ -313,7 +313,7 @@ export function contact(env, state = {}, { sent, now, topic } = {}) {
 <div class="card"><div class="icon navy">${I.code}</div><h3>Labs projects</h3><p>Need a website, app or software? Send a project brief.</p><div class="spacer"></div><a class="btn btn-navy btn-sm" href="/labs/start-a-project">Start a project</a></div>
 </div></div></section>
 <section class="bg-soft"><div class="wrap detail-grid"><div><h2>Send us a message</h2>${main}</div>
-<aside><div class="card"><h3>Follow NEXODE</h3><ul class="checks"><li>${I.check}<a href="https://instagram.com/nexode_hq" target="_blank" rel="noopener">Instagram: @nexode_hq</a></li><li>${I.check}<a href="https://facebook.com/nexodehq" target="_blank" rel="noopener">Facebook: nexodehq</a></li><li>${I.check}<a href="https://www.tiktok.com/@nexodehq" target="_blank" rel="noopener">TikTok: @nexodehq</a></li></ul>
+<aside><div class="card"><h3>Follow NEXODE</h3><ul class="checks"><li>${I.check}<a href="https://instagram.com/nexode_hq" target="_blank" rel="noopener">Instagram: @nexode_hq</a></li><li>${I.check}<a href="https://facebook.com/nexodehq" target="_blank" rel="noopener">Facebook: nexodehq</a></li><li>${I.check}<a href="https://www.tiktok.com/@nexodehq" target="_blank" rel="noopener">TikTok: @nexodehq</a></li><li>${I.check}<a href="https://www.youtube.com/channel/UCHVdFM9Jx0Gk3l7tbF8rDXw" target="_blank" rel="noopener">YouTube: NEXODE Academy (live classes every Thursday from 7 January, 8pm WAT)</a></li></ul>
 <p style="margin-top:16px">Common questions are answered in our <a href="/faq">FAQ</a>.</p></div></aside></div></section>`;
   return { title: "Contact", description: "Contact NEXODE about Academy programmes, NEXODE Labs projects or training for your team.", body,
     head: (sent ? "<script>if(window.fbq)fbq('track','Contact');</script>" : "") + (env.TURNSTILE_SITE_KEY && !sent ? TURNSTILE_SCRIPT : ""), cache: "no-store", noindex: !!sent };

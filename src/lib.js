@@ -22,6 +22,7 @@ export const SOCIALS = [
   { name: "Instagram", handle: "@nexode_hq", url: "https://instagram.com/nexode_hq" },
   { name: "Facebook", handle: "nexodehq", url: "https://facebook.com/nexodehq" },
   { name: "TikTok", handle: "@nexodehq", url: "https://www.tiktok.com/@nexodehq" },
+  { name: "YouTube", handle: "NEXODE Academy", url: "https://www.youtube.com/channel/UCHVdFM9Jx0Gk3l7tbF8rDXw" },
 ];
 
 export function esc(s) {
