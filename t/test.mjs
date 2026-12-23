@@ -48,8 +48,8 @@ let pass = 0; const ok = (name) => { pass++; console.log("  ✓", name); };
   const env = { DB: d1(), PAYSTACK_SECRET_KEY: SECRET, MAILER: { send: async (m) => mails.push(m) }, NOTIFY_TO: "owner@example.com" };
   let r = await ty(env, "ref_001", tx());
   assert.match(r.body, /You're in!/); assert.match(r.body, /fbq\('track','Purchase'/); assert.match(r.body, /LBnA5cMYRcaH5jFSkxC2pr/); assert.match(r.body, /tutor will contact you/); ok("success: confirmation page, class group link, tutor next step, Purchase pixel");
-  r = await ty(env, "ref_sp", tx({ reference: "ref_sp", amount: 1000000, metadata: { course: "python-foundations", plan: "selfpaced", custom_fields: [] } }));
-  assert.match(r.body, /You're in!/); assert.doesNotMatch(r.body, /tutor will contact/); ok("self-paced ₦10,000 payment accepted");
+  r = await ty(env, "ref_sp", tx({ reference: "ref_sp", amount: 2500000, metadata: { course: "python-foundations", plan: "selfpaced", custom_fields: [] } }));
+  assert.match(r.body, /You're in!/); assert.doesNotMatch(r.body, /tutor will contact/); ok("self-paced ₦25,000 payment accepted");
   r = await ty(env, "ref_old", tx({ reference: "ref_old", amount: 1500000, metadata: { course: "python-foundations", plan: "standard", custom_fields: [] } }));
   assert.match(r.body, /doesn't match/); ok("old ₦15,000 price no longer accepted");
   let rows = env.DB.raw.prepare("SELECT * FROM enrolments WHERE reference='ref_001'").all();
@@ -77,7 +77,7 @@ let pass = 0; const ok = (name) => { pass++; console.log("  ✓", name); };
   assert.equal(w.status, 401); ok("webhook with bad signature rejected (401)");
 
   // webhook first (browser closed), for a new reference
-  const body2 = JSON.stringify({ event: "charge.success", data: tx({ reference: "ref_002", metadata: { course: "ai-for-work", plan: "online", custom_fields: [] }, amount: 1000000 }) });
+  const body2 = JSON.stringify({ event: "charge.success", data: tx({ reference: "ref_002", metadata: { course: "ai-for-work", plan: "online", custom_fields: [] }, amount: 2500000 }) });
   w = await paystackWebhook(new Request("https://x/", { method: "POST", body: body2, headers: { "x-paystack-signature": createHmac("sha512", SECRET).update(body2).digest("hex") } }), env);
   assert.equal(w.status, 200);
   assert.equal(env.DB.raw.prepare("SELECT count(*) c FROM enrolments WHERE reference='ref_002' AND status='success'").get().c, 1); ok("webhook-only payment (browser closed) recorded");
@@ -189,7 +189,7 @@ let pass = 0; const ok = (name) => { pass++; console.log("  ✓", name); };
   let m = await say("Hi");
   const rows = m.interactive.action.sections[0].rows;
   assert.ok(rows.length <= 10 && rows.every((r) => r.title.length <= 24 && r.description.length <= 72)); ok(`menu: ${rows.length} rows within WhatsApp limits`);
-  m = await say("", "dal"); assert.equal(m.interactive.type, "cta_url"); assert.match(m.interactive.body.text, /₦60,000/); assert.match(m.interactive.body.text, /₦10,000/); assert.ok(m.interactive.body.text.length <= 1024); ok("Data Analyst Launchpad answer with both prices + enrol link");
+  m = await say("", "dal"); assert.equal(m.interactive.type, "cta_url"); assert.match(m.interactive.body.text, /₦60,000/); assert.match(m.interactive.body.text, /₦25,000/); assert.ok(m.interactive.body.text.length <= 1024); ok("Data Analyst Launchpad answer with both prices + enrol link");
   m = await say("how much is the python course"); assert.match(m.interactive.body.text, /Python Programming Foundations/); ok("free text 'python course' → Python Foundations");
   m = await say("I need a website for my business"); assert.match(JSON.stringify(m), /start-a-project/); ok("website request → Labs + hand-off");
   m = await say("menu"); m = await say("we want training for our staff"); assert.match(m.text.body, /organisation name/); ok("team training → asks for details + hand-off");

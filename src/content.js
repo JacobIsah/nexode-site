@@ -9,7 +9,7 @@ const CLASS_GROUP = "https://chat.whatsapp.com/LBnA5cMYRcaH5jFSkxC2pr?s=cl&p=a&i
 // The two price options shared by the 3-week programmes.
 const TUTOR_PLANS = () => ({
   tutor: { label: "With a tutor", amount: 60000, lines: ["3 weeks, start any time", "Live sessions with your tutor, at times you agree together", "Feedback on your exercises and final project", "Certificate of completion"], next: "Your tutor will contact you on WhatsApp to agree your live session times." },
-  selfpaced: { label: "Self-paced", amount: 10000, lines: ["Pre-recorded lessons, learn at your own pace", "Weekly exercises and the final project brief", "Certificate of completion when you finish the final project", "Class WhatsApp group"], next: "We'll email you access to your self-paced lessons and add you to the class WhatsApp group." },
+  selfpaced: { label: "Self-paced", amount: 25000, lines: ["Pre-recorded lessons, learn at your own pace", "Weekly exercises and the final project brief", "Certificate of completion when you finish the final project", "Class WhatsApp group"], next: "We'll email you access to your self-paced lessons and add you to the class WhatsApp group." },
 });
 
 export const PROGRAMMES = {
@@ -80,7 +80,7 @@ export const PROGRAMMES = {
     projects: "Hands-on exercises throughout the day using your own work tasks.",
     plans: {
       physical: { label: "Physical class", amount: 35000, lines: ["Saturday 30 January 2027, 10am", "Yaba, Lagos. Full venue shared after payment", "Recording included if you can't make it"], closesAt: "2027-01-30T09:00:00+01:00" },
-      online: { label: "Online (recorded videos)", amount: 10000, lines: ["Recorded lessons covering the full day", "Learn at your own pace", "Join the course WhatsApp group"] },
+      online: { label: "Online (recorded videos)", amount: 25000, lines: ["Recorded lessons covering the full day", "Learn at your own pace", "Join the course WhatsApp group"] },
     },
     group: "https://chat.whatsapp.com/HrYZWTEDwL24t6oaRbml6Y?s=cl&p=a&iam=2",
     faqs: [
