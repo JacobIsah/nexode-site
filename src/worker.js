@@ -45,6 +45,7 @@ const REDIRECTS = {
   "/lab": "/labs", "/lab/services": "/labs/services", "/lab/projects": "/labs/projects", "/lab/start-a-project": "/labs/start-a-project",
   "/services": "/labs/services", "/projects": "/labs/projects", "/start-a-project": "/labs/start-a-project",
   "/kids": "/academy/kids", "/coding-for-kids": "/academy/kids",
+  "/ai-for-work": "/academy/programmes/ai-for-work", "/launchpad": "/academy/programmes/data-analyst-launchpad", "/python": "/academy/programmes/python-foundations",
   "/login": "/academy", "/refunds": "/refund-policy", "/terms-and-conditions": "/terms",
 };
 
