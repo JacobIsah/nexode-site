@@ -9,6 +9,7 @@ const NAV = [
   { label: "Academy", href: "/academy", match: "/academy", sub: [
     ["/academy", "Academy overview", "How we teach and who it's for"],
     ["/academy/programmes", "Programmes", "Courses open for enrolment"],
+    ["/academy/kids", "NEXODE Kids", "Coding classes for ages 6 to 17"],
     ["/academy/how-learning-works", "How learning works", "Lessons, projects and support"],
   ]},
   { label: "Labs", href: "/labs", match: "/labs", sub: [
@@ -67,7 +68,7 @@ function footer() {
 <p style="max-width:330px">Practical tech training through NEXODE Academy, and websites, apps and software through NEXODE Labs.</p>
 <p><a href="mailto:${SITE.email}">${SITE.email}</a></p>
 <div class="socials">${SOCIALS.map((s) => `<a href="${s.url}" target="_blank" rel="noopener" aria-label="NEXODE on ${s.name} (${esc(s.handle)})">${SOCIAL_ICONS[s.name]}</a>`).join("")}</div></div>
-${col("Academy", [["/academy", "Overview"], ["/academy/programmes", "Programmes"], ["/academy/how-learning-works", "How learning works"]])}
+${col("Academy", [["/academy", "Overview"], ["/academy/programmes", "Programmes"], ["/academy/kids", "NEXODE Kids"], ["/academy/how-learning-works", "How learning works"]])}
 ${col("Labs", [["/labs", "Overview"], ["/labs/services", "Services"], ["/labs/projects", "Projects"], ["/labs/start-a-project", "Start a project"]])}
 ${col("Company", [["/about", "About"], ["/resources", "Resources"], [SITE.blog, "Blog", true], ["/faq", "FAQ"], ["/contact", "Contact"]])}
 ${col("Legal", [["/privacy-policy", "Privacy policy"], ["/terms", "Terms"], ["/refund-policy", "Refund policy"], ["/data-deletion", "Data deletion"]])}

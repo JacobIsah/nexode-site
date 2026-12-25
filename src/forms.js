@@ -8,6 +8,10 @@ import { esc, SITE } from "./lib.js";
 export const PROJECT_TYPES = ["Business website", "Sales or landing page", "Web or mobile-friendly app", "Custom software / management system", "Integration or automation", "Maintenance and support", "Not sure yet"];
 export const TIMELINES = ["As soon as possible", "Within 1 month", "1–3 months", "3+ months", "Flexible"];
 export const BUDGETS = ["Under ₦250,000", "₦250,000 – ₦1,000,000", "₦1,000,000 – ₦3,000,000", "Above ₦3,000,000", "Not sure yet"];
+export const KID_AGES = ["6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"];
+export const KID_TRACKS = ["Young Creators (6 to 9)", "Junior Builders (10 to 13)", "Teen Developers (14 to 17)", "Not sure, please advise"];
+export const KID_FORMATS = ["Group class", "1-on-1", "Not sure yet"];
+export const KID_TIMES = ["Weekday afternoons (4pm to 7pm WAT)", "Saturdays", "Sundays", "Flexible"];
 export const TOPICS = ["General enquiry", "Academy and programmes", "Labs project", "Training for my team", "Partnership"];
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
@@ -25,6 +29,19 @@ export const SCHEMAS = {
       timeline: { label: "Target timeline", oneOf: TIMELINES },
       budget: { label: "Estimated budget", oneOf: BUDGETS },
       links: { label: "Reference links", max: 1000 },
+    },
+  },
+  kids: {
+    fields: {
+      name: { label: "Parent or guardian name", required: true, max: 100, min: 2 },
+      email: { label: "Email address", required: true, max: 200, email: true },
+      phone: { label: "WhatsApp number", required: true, max: 40, min: 7 },
+      country: { label: "Country you live in", required: true, max: 80, min: 2 },
+      child_age: { label: "Child's age", required: true, oneOf: KID_AGES },
+      track: { label: "Track", required: true, oneOf: KID_TRACKS },
+      format: { label: "Class type", required: true, oneOf: KID_FORMATS },
+      times: { label: "Preferred class times", required: true, oneOf: KID_TIMES },
+      notes: { label: "Anything we should know", max: 2000 },
     },
   },
   contact: {
@@ -76,6 +93,8 @@ export async function verifyTurnstile(env, token, ip, fetchImpl = fetch) {
 
 export async function saveEnquiry(env, kind, v) {
   if (!env.DB) return null;
+  if (kind === "kids") v = { ...v, organisation: v.country, topic: v.track, project_type: v.format, timeline: v.times,
+    message: `Child's age: ${v.child_age}\nTrack: ${v.track}\nClass type: ${v.format}\nPreferred times: ${v.times}\nCountry: ${v.country}\nNotes: ${v.notes || "-"}` };
   const r = await env.DB.prepare(
     `INSERT INTO enquiries (kind, name, email, phone, organisation, topic, project_type, message, timeline, budget, links, created_at)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)`
@@ -86,7 +105,9 @@ export async function saveEnquiry(env, kind, v) {
 
 // Plain-text notification email to the verified NEXODE inbox. Reply-To is the person who wrote in.
 export async function notify(env, kind, v, id) {
-  const subject = kind === "lab" ? `New Labs enquiry: ${v.project_type} from ${v.name}` : `New message (${v.topic}) from ${v.name}`;
+  const subject = kind === "lab" ? `New Labs enquiry: ${v.project_type} from ${v.name}`
+    : kind === "kids" ? `NEXODE Kids trial request: age ${v.child_age}, ${v.track} (${v.country})`
+    : `New message (${v.topic}) from ${v.name}`;
   const fields = Object.entries(SCHEMAS[kind].fields).map(([k, f]) => `${f.label}: ${v[k] || "-"}`).join("\n");
   const text = `${subject}\n\n${fields}\n\nReference: ${kind.toUpperCase()}-${id ?? "?"}\nView all enquiries: ${SITE.url}/admin/enquiries\n`;
   return sendNotice(env, subject, text, v.email);
@@ -160,6 +181,22 @@ ${fieldWrap("topic", "What is it about?", select("topic", values, errors, TOPICS
 ${fieldWrap("message", "Message", textarea("message", values, errors, true, 4000), errors)}
 ${c.consent}${c.turnstile}
 <button class="btn btn-primary" type="submit">Send message</button>
+</form>`;
+}
+
+export function kidsForm(env, { values = {}, errors = {}, formError = "" } = {}, now = Date.now()) {
+  const c = common(env, errors, now);
+  return `<form class="form" method="post" action="/academy/kids#trial" novalidate>
+${formError ? `<div class="alert err" role="alert">${esc(formError)}</div>` : Object.keys(errors).length ? `<div class="alert err" role="alert">Please check the highlighted fields.</div>` : ""}
+${c.hidden}
+<div class="row2">${fieldWrap("name", "Parent or guardian name", input("name", values, errors, { req: true, auto: "name", max: 100 }), errors)}${fieldWrap("email", "Email address", input("email", values, errors, { type: "email", req: true, auto: "email", max: 200 }), errors)}</div>
+<div class="row2">${fieldWrap("phone", "WhatsApp number", input("phone", values, errors, { type: "tel", req: true, auto: "tel", max: 40 }), errors, { hint: "With country code, e.g. +234 or +44." })}${fieldWrap("country", "Country you live in", input("country", values, errors, { req: true, auto: "country-name", max: 80 }), errors)}</div>
+<div class="row2">${fieldWrap("child_age", "Child's age", select("child_age", values, errors, KID_AGES, true), errors)}${fieldWrap("track", "Track", select("track", values, errors, KID_TRACKS, true), errors)}</div>
+<div class="row2">${fieldWrap("format", "Class type", select("format", values, errors, KID_FORMATS, true), errors)}${fieldWrap("times", "Preferred class times", select("times", values, errors, KID_TIMES, true), errors)}</div>
+${fieldWrap("notes", "Anything we should know", textarea("notes", values, errors, false, 2000, "Your child's interests, any coding they've done before, other children you'd like to enrol…").replace("<textarea", '<textarea style="min-height:90px"'), errors, { optional: true })}
+${c.consent}${c.turnstile}
+<button class="btn btn-primary" type="submit">Book my child's free trial</button>
+<p class="note" style="margin:0">We'll message you on WhatsApp within one working day to arrange the trial class. Nothing to pay until after the trial.</p>
 </form>`;
 }
 

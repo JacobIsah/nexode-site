@@ -239,3 +239,79 @@ export const FAQ = [
     ["How long does a project take?", "Simple websites and sales pages take less time than custom software. We agree a timeline before we start."],
   ]},
 ];
+
+// ---------- NEXODE Kids: remote tech classes for ages 6 to 17 ----------
+// Prices: naira for families in Nigeria; pounds or dollars quoted for families abroad.
+// Payment happens after the free trial class, through a Paystack link sent by NEXODE.
+export const KIDS = {
+  termStart: "2027-01-18", // first term: week of Monday 18 January 2027, 12 weeks
+  tracks: [
+    {
+      id: "young-creators", name: "Young Creators", ages: "6 to 9", classLength: "45 minutes",
+      intro: "Children learn to think step by step and make things move, using blocks instead of typing.",
+      tools: ["ScratchJr", "Scratch", "Unplugged puzzles"],
+      levels: [
+        ["Story Makers", "Sequences, loops and events in ScratchJr.", "An animated story about their family or favourite animal"],
+        ["Game Starters", "Sprites, motion, sounds and simple scoring in Scratch.", "A catch-the-falling-objects game"],
+        ["Clever Creators", "Variables, if/then decisions, timers and levels.", "A quiz or maze game with lives and a timer"],
+        ["Young Inventors", "Problem solving with code and simple AI extensions.", "A game or helper app they invent themselves"],
+      ],
+    },
+    {
+      id: "junior-builders", name: "Junior Builders", ages: "10 to 13", classLength: "60 minutes",
+      intro: "Children move from blocks to typed code and build their first real website, with a gentle bridge so they don't get stuck.",
+      tools: ["Scratch", "Python", "HTML and CSS", "AI tools, used safely"],
+      levels: [
+        ["Game Designer", "Variables, conditions, clones, scoring and levels in Scratch.", "A platform game with levels and a scoreboard"],
+        ["Python Bridge", "Python basics with turtle graphics so results are visual.", "A drawing app or a number-guessing game"],
+        ["Web Maker", "Pages, images, links, colours and layout with HTML and CSS.", "A personal website about a hobby"],
+        ["Smart Projects", "Python functions and lists, a little JavaScript, and using AI honestly.", "A quiz app or chatbot-style helper they design"],
+      ],
+    },
+    {
+      id: "teen-developers", name: "Teen Developers", ages: "14 to 17", classLength: "60 to 75 minutes",
+      intro: "Teens build real projects they can show schools, universities and future employers.",
+      tools: ["Python", "JavaScript", "Web development", "Data and AI", "GitHub"],
+      levels: [
+        ["Python Programmer", "Variables, loops, functions, lists, dictionaries and files.", "A text adventure game or a personal budget tracker"],
+        ["Web Developer", "HTML, CSS and JavaScript, responsive layouts, publishing online.", "A published portfolio website"],
+        ["Data and AI Explorer", "Python with pandas and charts on real data, and AI tools used responsibly.", "A data story or a small AI-powered helper"],
+        ["Capstone Builder", "Plan, build and present a full project with GitHub.", "A web app, game, dashboard or simple mobile app of their choice"],
+      ],
+    },
+  ],
+  prices: {
+    nigeria: [
+      ["Group class (up to 6 children), once a week", "₦35,000 a month", "or ₦90,000 for a 12-week term paid upfront"],
+      ["1-on-1, once a week", "₦45,000 a month", ""],
+      ["1-on-1, twice a week", "₦75,000 a month", ""],
+      ["Holiday camp (2 weeks, 90 minutes a day)", "₦40,000", ""],
+    ],
+    abroad: [
+      ["Group class (up to 6 children), once a week", "£60 or $75 a month", ""],
+      ["1-on-1, once a week", "£100 or $125 a month", ""],
+      ["1-on-1, twice a week", "£180 or $225 a month", ""],
+      ["Holiday camp (2 weeks, 90 minutes a day)", "£120 or $150", ""],
+    ],
+  },
+  promises: [
+    ["One tutor from the trial onwards", "The tutor who teaches the free trial class stays with your child. If that ever has to change, you hear why first."],
+    ["A note after every class", "A short WhatsApp message tells you what your child built and any homework, plus a written report every month."],
+    ["Projects your child designs", "Every term ends with their own game, story, website or app, presented at an online showcase."],
+    ["Vetted tutors, safe sessions", "Tutors are checked (ID and references), all contact goes through you, and you're welcome to sit in. Sessions are recorded only with your consent."],
+    ["No pressure, clear prices", "The prices on this page are the prices. No limited-time deals, no pushy calls."],
+    ["A fair refund rule", "Full refund if you cancel before the first paid class, and a refund for unused weeks if your child stops mid-term."],
+  ],
+  faqs: [
+    ["Is my child old enough?", "Children can start at 6 with ScratchJr, which needs no reading-heavy typing. The free trial class shows which level suits them."],
+    ["What device does my child need?", "A laptop or desktop with a webcam works for every track. Children aged 6 to 9 can use a tablet for ScratchJr. Python and web classes need a laptop or desktop."],
+    ["What if there's a power cut or the internet drops?", "Group classes are recorded for your child to catch up, and 1-on-1 classes are rescheduled. You get one free catch-up a month with 24 hours' notice."],
+    ["Who are the tutors, and can I sit in?", "NEXODE tutors are checked before they teach, and you're welcome to sit in on any class. A parent should stay nearby for children under 9."],
+    ["How will I know my child is progressing?", "You get a WhatsApp note after every class, a written report every month, and an end-of-term showcase where your child presents their project."],
+    ["How much screen time is it?", "Classes are 45 to 75 minutes, once or twice a week, with 15 to 30 minutes of optional homework."],
+    ["Do children get a certificate?", "Yes. Finishing each level earns that level's badge and a certificate."],
+    ["Which time zone are classes in?", "Times are set in Lagos time (WAT). Weekday classes run 4pm to 7pm and Saturday classes 9am to 5pm. Families in the UK can join weekday or weekend classes; families in the Americas join at weekends."],
+    ["How do we pay?", "After the free trial class we send a secure Paystack payment link. Families in Nigeria pay in naira. Families abroad pay by international card, and we confirm the amount before you pay."],
+    ["Is there a discount for siblings?", "Yes, 10% off for each additional child."],
+  ],
+};

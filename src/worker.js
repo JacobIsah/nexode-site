@@ -44,6 +44,7 @@ const REDIRECTS = {
   "/programmes": "/academy/programmes",
   "/lab": "/labs", "/lab/services": "/labs/services", "/lab/projects": "/labs/projects", "/lab/start-a-project": "/labs/start-a-project",
   "/services": "/labs/services", "/projects": "/labs/projects", "/start-a-project": "/labs/start-a-project",
+  "/kids": "/academy/kids", "/coding-for-kids": "/academy/kids",
   "/login": "/academy", "/refunds": "/refund-policy", "/terms-and-conditions": "/terms",
 };
 
@@ -52,7 +53,7 @@ const SERVICE_TO_TYPE = {
   "Custom software": "Custom software / management system", "Integrations and automation": "Integration or automation", "Maintenance and support": "Maintenance and support",
 };
 
-const STATIC_PAGES = ["/", "/about", "/academy", "/academy/programmes", "/academy/how-learning-works", "/labs", "/labs/services", "/labs/projects", "/labs/start-a-project", "/resources", "/contact", "/faq", "/privacy-policy", "/terms", "/refund-policy", "/data-deletion"];
+const STATIC_PAGES = ["/", "/about", "/academy", "/academy/programmes", "/academy/kids", "/academy/how-learning-works", "/labs", "/labs/services", "/labs/projects", "/labs/start-a-project", "/resources", "/contact", "/faq", "/privacy-policy", "/terms", "/refund-policy", "/data-deletion"];
 
 function render(path, page, env, extra = {}) {
   const preview = env.PREVIEW === "1";
@@ -101,6 +102,11 @@ export default {
     }
 
     // Forms (POST, then redirect on success so a refresh doesn't resend)
+    if (method === "POST" && path === "/academy/kids") {
+      const res = await handleForm("kids", request, env);
+      if (res.done) return Response.redirect(`${url.origin}${path}?sent=1#trial`, 303);
+      return render(path, P.kids(env, res.state, { now }), env, { status: 400 });
+    }
     if (method === "POST" && (path === "/contact" || path === "/labs/start-a-project")) {
       const kind = path === "/contact" ? "contact" : "lab";
       const res = await handleForm(kind, request, env);
@@ -118,6 +124,7 @@ export default {
       case "/academy": page = P.academy({ now }); break;
       case "/academy/programmes": page = P.programmesPage({ now }); break;
       case "/academy/how-learning-works": page = P.howLearningWorks(); break;
+      case "/academy/kids": page = P.kids(env, {}, { sent, now }); break;
       case "/labs": page = P.labs(); break;
       case "/labs/services": page = P.services(); break;
       case "/labs/projects": page = P.projects(); break;

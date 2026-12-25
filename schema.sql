@@ -20,7 +20,7 @@ CREATE INDEX IF NOT EXISTS enrolments_email ON enrolments (email);
 
 CREATE TABLE IF NOT EXISTS enquiries (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
-  kind         TEXT NOT NULL,            -- 'lab' | 'contact'
+  kind         TEXT NOT NULL,            -- 'lab' | 'contact' | 'kids'
   name         TEXT NOT NULL,
   email        TEXT NOT NULL,
   phone        TEXT,

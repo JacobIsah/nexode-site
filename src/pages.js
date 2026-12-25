@@ -1,10 +1,10 @@
 // Page builders. Each returns { title, description, body, jsonld?, head?, waText? }.
-import { PROGRAMMES, PROGRAMME_ORDER, STATUS_LABEL, LEARNING_STEPS, SERVICES, PROCESS, PROJECTS, FAQ } from "./content.js";
+import { PROGRAMMES, PROGRAMME_ORDER, STATUS_LABEL, LEARNING_STEPS, SERVICES, PROCESS, PROJECTS, FAQ, KIDS } from "./content.js";
 import { SITE, esc, naira, fmtDate, waLink } from "./lib.js";
 import { head, pageHero, checks, closingCta, crumbs } from "./layout.js";
 import { I, WA_ICON } from "./icons.js";
 import { enrolBox, programmeOpen } from "./checkout.js";
-import { labForm, contactForm, TURNSTILE_SCRIPT } from "./forms.js";
+import { labForm, contactForm, kidsForm, TURNSTILE_SCRIPT } from "./forms.js";
 import { postCards } from "./resources.js";
 
 const ORG_LD = {
@@ -151,6 +151,7 @@ export function academy({ now }) {
 <a class="btn btn-outline" href="/academy/how-learning-works">See how learning works</a></div>
 <div class="grid g2" style="gap:14px">${LEARNING_STEPS.slice(0, 4).map(([t, d]) => `<div class="card" style="padding:20px"><h3 style="font-size:1.02rem">${t}</h3><p style="font-size:.92rem">${d}</p></div>`).join("")}</div>
 </div></div></section>
+<section class="section-sm"><div class="wrap"><div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--blue-50);border-color:var(--blue-100)"><div><span class="pill" style="margin-bottom:8px">New · Ages 6 to 17</span><h3 style="margin-bottom:4px">NEXODE Kids: live coding classes for children and teens</h3><p style="margin:0;color:var(--text)">Games, websites and apps, in small groups or 1-on-1, timed around school. Free trial class.</p></div><a class="btn btn-primary" href="/academy/kids">Explore NEXODE Kids</a></div></div></section>
 <section class="section-sm"><div class="wrap"><div class="cta-band" style="grid-template-columns:1.4fr 1fr;align-items:center">
 <div><span class="eyebrow" style="color:#8DC2FF">For organisations</span><h2>Training for your team</h2><p>We run practical, branded training for companies, schools, NGOs and government agencies, in data, AI and digital skills.</p></div>
 <div class="btns"><a class="btn btn-light" href="/contact?topic=team">Request a proposal</a></div></div></div></section>`;
@@ -205,6 +206,61 @@ export function programmePage(slug, { now, pk }) {
     title: p.title, description: `${p.summary} ${p.duration}, ${p.format.toLowerCase()}. From ${naira(fromPrice(p))}.`,
     body, jsonld: [ld, faqLd, crumbLd([["/", "Home"], ["/academy", "Academy"], ["/academy/programmes", "Programmes"], [path, p.title]])],
     waText: `Hi NEXODE, I'd like to know more about ${p.title}`, cache: "no-cache",
+  };
+}
+
+// ---------- NEXODE Kids ----------
+export function kids(env, state = {}, { sent, now } = {}) {
+  const path = "/academy/kids";
+  const start = fmtDate(KIDS.termStart, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const trackIcon = { "young-creators": I.spark, "junior-builders": I.code, "teen-developers": I.terminal };
+  const priceCard = (title, rows, navy) => `<div class="card${navy ? " kid-navy" : ""}"${navy ? ' style="background:var(--navy);border-color:var(--navy)"' : ""}>
+<h3${navy ? ' style="color:#fff"' : ""}>${title}</h3><ul class="kid-prices">${rows.map(([what, price, extra]) => `<li><span${navy ? ' style="color:#D5DEEF"' : ""}>${esc(what)}</span><b${navy ? ' style="color:#fff"' : ""}>${esc(price)}</b>${extra ? `<small${navy ? ' style="color:#AFC0DE"' : ""}>${esc(extra)}</small>` : ""}</li>`).join("")}</ul></div>`;
+  const trial = sent
+    ? `<div class="alert ok" role="status"><strong>Thank you, your trial request has been sent.</strong><br>We'll message you on WhatsApp within one working day to arrange your child's free trial class.</div>`
+    : kidsForm(env, state, now);
+  const body = `${pageHero({ crumb: [["/", "Home"], ["/academy", "Academy"], [path, "NEXODE Kids"]], eyebrow: "NEXODE Kids · Ages 6 to 17", title: "Live coding classes for kids, online with a real tutor",
+    lead: `Children and teens build games, websites and apps they design themselves, in small groups or 1-on-1, timed around school. First term starts ${start}.`,
+    actions: `<a class="btn btn-primary" href="#trial">Book a free trial class</a><a class="btn btn-outline" href="#prices">See prices</a>` })}
+<section><div class="wrap">${head("Choose by age", "Three tracks that grow with your child", "Each track has four levels. Every level is one 12-week term and ends with a project your child presents.", true)}
+<div class="grid g3">${KIDS.tracks.map((t) => `<a class="card card-link reveal" href="#${t.id}"><div class="icon">${trackIcon[t.id]}</div><span class="pill" style="align-self:flex-start;margin-bottom:10px">Ages ${esc(t.ages)}</span><h3>${esc(t.name)}</h3><p>${esc(t.intro)}</p><div class="spacer"></div><span class="link-arrow" style="color:var(--blue-ink)">See the levels ${I.arrow}</span></a>`).join("")}</div></div></section>
+${KIDS.tracks.map((t, i) => `<section id="${t.id}"${i % 2 === 0 ? ' class="bg-soft"' : ""}><div class="wrap">
+${head(`Ages ${esc(t.ages)} · ${esc(t.classLength)} classes`, esc(t.name), esc(t.intro))}
+<div class="grid g4">${t.levels.map(([name, learn, build], j) => `<div class="card reveal"><span class="pill${j === 0 ? " ok" : ""}" style="align-self:flex-start;margin-bottom:10px">Level ${j + 1}</span><h3>${esc(name)}</h3><p>${esc(learn)}</p><p class="note" style="margin:auto 0 0"><strong>Builds:</strong> ${esc(build)}</p></div>`).join("")}</div>
+<div class="tools" style="margin-top:22px">${t.tools.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+</div></section>`).join("")}
+<section class="bg-navy"><div class="wrap">${head("How it works", "From free trial to showcase", "", true)}
+<ol class="steps" style="grid-template-columns:repeat(5,1fr);padding:0">
+<li><b>Book a free trial</b><span>A 30-minute class with the tutor who will teach your child.</span></li>
+<li><b>Find the right level</b><span>The trial shows where your child should start, so nobody repeats what they know.</span></li>
+<li><b>Pay after the trial</b><span>Only if you're happy. We send a secure Paystack link.</span></li>
+<li><b>Weekly classes</b><span>Live classes, a progress note after each one, and a report every month.</span></li>
+<li><b>Showcase</b><span>Your child presents their project to family and earns the level badge and certificate.</span></li>
+</ol></div></section>
+<section><div class="wrap">${head("Our promises to parents", "What you can expect from us", "", true)}
+<div class="grid g3">${KIDS.promises.map(([t, d]) => `<div class="card reveal"><div class="icon">${I.shield}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div></div></section>
+<section class="bg-soft"><div class="wrap"><div class="grid g2" style="gap:40px;align-items:start">
+<div>${head("Terms and class times", "Timed around school", "")}
+${checks([`<strong>First term:</strong> starts ${esc(start)}, 12 weeks`, "<strong>Easter camp:</strong> 19 to 30 April 2027, during the school holiday", "<strong>Next term:</strong> from the week of 10 May 2027", "<strong>Summer camp:</strong> August 2027"])}</div>
+<div>${head("Lagos time (WAT)", "When classes run", "")}
+${checks(["<strong>Weekdays:</strong> 4pm to 7pm, after school", "<strong>Saturdays:</strong> 9am to 5pm", "<strong>UK families:</strong> weekday or weekend classes (Lagos is 1 hour ahead in winter, the same in summer)", "<strong>US and Canada:</strong> weekend classes (10am in New York is 4pm in Lagos)"])}</div>
+</div></div></section>
+<section id="prices"><div class="wrap">${head("Prices", "Simple prices, no surprises", "Pay monthly or per term. 10% off for each additional child. The free trial class costs nothing.", true)}
+<div class="grid g2" style="gap:20px">${priceCard("Families in Nigeria", KIDS.prices.nigeria)}${priceCard("Families abroad", KIDS.prices.abroad, true)}</div>
+<p class="note" style="text-align:center;margin-top:18px">Holiday camps: 2 weeks, Monday to Friday, 90 minutes a day, building one complete project.</p></div></section>
+<section class="bg-soft" id="trial"><div class="wrap detail-grid"><div><h2>Book a free trial class</h2><p>Tell us about your child and we'll arrange a 30-minute trial with their tutor.</p>${trial}</div>
+<aside><div class="card"><h3>Prefer to chat?</h3><p>Ask us anything about NEXODE Kids on WhatsApp.</p><a class="btn btn-wa btn-sm" href="${waLink("Hi NEXODE, I'd like to know more about NEXODE Kids coding classes")}" target="_blank" rel="noopener">${WA_ICON} Chat on WhatsApp</a></div></aside></div></section>
+<section><div class="wrap faq" style="max-width:860px">${head("Questions", "Parents often ask", "", true)}
+${KIDS.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+</div></section>`;
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: KIDS.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  const courseLd = KIDS.tracks.map((t) => ({ "@context": "https://schema.org", "@type": "Course", name: `NEXODE Kids: ${t.name} (ages ${t.ages})`, description: t.intro, provider: { "@type": "Organization", name: "NEXODE Academy", sameAs: SITE.url }, url: `${SITE.url}${path}#${t.id}`, teaches: t.tools }));
+  return {
+    title: "NEXODE Kids: live coding classes for kids aged 6 to 17",
+    description: "Live online coding classes for children and teens aged 6 to 17, in small groups or 1-on-1. Scratch, Python, web development and AI, timed around school. Free trial class.",
+    body, jsonld: [...courseLd, faqLd, crumbLd([["/", "Home"], ["/academy", "Academy"], [path, "NEXODE Kids"]])],
+    waText: "Hi NEXODE, I'd like to know more about NEXODE Kids coding classes",
+    head: (sent ? "<script>if(window.fbq)fbq('track','Lead');</script>" : "") + (env.TURNSTILE_SITE_KEY && !sent ? TURNSTILE_SCRIPT : ""), cache: "no-store", noindex: !!sent,
   };
 }
 
@@ -379,6 +435,8 @@ export function refund() {
 <ul><li><strong>With a tutor:</strong> before your first session with your tutor.</li><li><strong>Self-paced:</strong> before you are given access to the lessons.</li><li><strong>One-day classes:</strong> before the class begins.</li></ul>
 <h2>When we can't offer a refund</h2>
 <p>Once your first tutor session has taken place, you have been given access to the lessons, or the class has begun, we can't offer a refund.</p>
+<h2>NEXODE Kids classes</h2>
+<p>For NEXODE Kids, you get a full refund if you cancel before the first paid class. If your child stops part-way through a month or term, we refund the classes that haven't taken place yet.</p>
 <h2>If we cancel or reschedule</h2>
 <p>If NEXODE cancels a class or programme, you get a full refund. If we move a class date, we'll tell you as early as possible.</p>
 <h2>How to ask for a refund</h2>

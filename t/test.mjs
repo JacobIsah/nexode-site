@@ -142,6 +142,13 @@ let pass = 0; const ok = (name) => { pass++; console.log("  ✓", name); };
   assert.equal(r.done, true); assert.equal(sent.length, 1); assert.match(sent[0].raw, /Reply-To: ada@example.com/); ok("contact: saved + notification email built");
   r = await handleForm("contact", mk({ name: "Ada", email: "ada@example.com\r\nBcc: x@y.z", topic: "General enquiry", message: "Hello there, a question.", consent: "yes", ts: String(Date.now() - 9000) }), env3);
   assert.ok(r.state.errors.email); ok("header injection in email rejected");
+  const kid = { name: "Bola Ade", email: "bola@example.com", phone: "+447700900123", country: "United Kingdom", child_age: "11", track: "Junior Builders (10 to 13)", format: "Group class", times: "Saturdays", notes: "Loves Minecraft", consent: "yes", ts: String(Date.now() - 9000) };
+  r = await handleForm("kids", mk(kid), env3);
+  assert.equal(r.done, true); assert.match(sent.at(-1).raw, /Reply-To: bola@example.com/);
+  const row = env3.DB.raw.prepare("SELECT * FROM enquiries WHERE kind='kids'").get();
+  assert.equal(row.phone, "+447700900123"); assert.match(row.message, /Child's age: 11/); assert.match(row.message, /Saturdays/); ok("kids trial request: saved with child details + email sent");
+  r = await handleForm("kids", mk({ ...kid, child_age: "4", phone: "" }), env3);
+  assert.ok(r.state.errors.child_age && r.state.errors.phone); ok("kids form: age outside 6-17 and missing WhatsApp rejected");
 }
 
 // ---------- Routing via the worker ----------
@@ -157,7 +164,10 @@ let pass = 0; const ok = (name) => { pass++; console.log("  ✓", name); };
   r = await get("/admin/enrolments", { headers: { authorization: "Basic " + btoa("admin:pw") } }); assert.equal(r.status, 200); ok("admin enrolments with password");
   r = await get("/admin/enquiries?format=csv", { headers: { authorization: "Basic " + btoa("admin:pw") } }); assert.match(r.headers.get("content-type"), /csv/); ok("admin CSV export");
   r = await get("/login"); assert.equal(r.status, 301); ok("/login redirects (student login removed)");
-  r = await get("/sitemap.xml"); t = await r.text(); assert.match(t, /academy\/programmes\/python-foundations/); ok("sitemap lists programme pages");
+  r = await get("/academy/kids"); t = await r.text();
+  assert.equal(r.status, 200); assert.match(t, /Young Creators/); assert.match(t, /₦35,000 a month/); assert.match(t, /£60 or \$75/); assert.match(t, /action="\/academy\/kids#trial"/); assert.match(t, /Monday, 18 January 2027/); ok("kids page: tracks, both price lists, trial form, term date");
+  r = await get("/kids"); assert.equal(r.headers.get("location"), "https://nexodeschools.com/academy/kids"); ok("/kids redirects to the kids page");
+  r = await get("/sitemap.xml"); t = await r.text(); assert.match(t, /academy\/programmes\/python-foundations/); assert.match(t, /academy\/kids/); ok("sitemap lists programme pages and the kids page");
   for (const p of ["/", "/about", "/contact", "/labs", "/privacy-policy", "/refund-policy", "/data-deletion"]) {
     t = await (await get(p)).text();
     assert.doesNotMatch(t, /Osogbo|Capital Osogbo|\+234|705 502|support@nexodeschools/, p);
