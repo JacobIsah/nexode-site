@@ -29,6 +29,10 @@ import F600 from "./assets/inter-SemiBold.woff2";
 import F700 from "./assets/inter-Bold.woff2";
 import F800 from "./assets/inter-ExtraBold.woff2";
 
+// Photos are served from the site's public GitHub backup through jsDelivr, pinned to one commit so they never change.
+const PHOTO_BASE = "https://cdn.jsdelivr.net/gh/JacobIsah/nexode-site@83d47b236eeecd33603c21d5095ef38d6ed23c95/src/assets/";
+const PHOTOS = new Set(["jacob.webp", "ibeju-lekki-class.webp", "live-class.webp"]);
+
 const ASSETS = {
   "logo.webp": [LOGO, "image/webp"], "logo-white.webp": [LOGO_WHITE, "image/webp"],
   "favicon-48.png": [FAVICON, "image/png"], "icon-180.png": [ICON180, "image/png"], "icon-512.png": [ICON512, "image/png"],
@@ -85,6 +89,11 @@ export default {
     if (path === "/favicon.ico") return Response.redirect(`${url.origin}/assets/favicon-48.png`, 301);
     if (path.startsWith("/assets/")) {
       const a = ASSETS[path.slice(8)];
+      if (!a && PHOTOS.has(path.slice(8))) {
+        const r = await fetch(PHOTO_BASE + path.slice(8), { cf: { cacheTtl: 31536000, cacheEverything: true } });
+        if (!r.ok) return new Response("Not found", { status: 404 });
+        return new Response(r.body, { headers: { "content-type": "image/webp", "cache-control": "public, max-age=31536000, immutable", "access-control-allow-origin": "*" } });
+      }
       if (!a) return new Response("Not found", { status: 404 });
       return new Response(a[0], { headers: { "content-type": a[1], "cache-control": "public, max-age=31536000, immutable", "access-control-allow-origin": "*" } });
     }

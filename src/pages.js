@@ -109,6 +109,11 @@ ${posts.length ? `<section class="bg-soft"><div class="wrap">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">${head("Resources", "Learn something today", "Free tutorials and guides from our blog.")}<a class="link-arrow" href="/resources" style="margin-bottom:44px">All resources ${I.arrow}</a></div>
 <div class="grid g3">${postCards(posts, 3)}</div></div></section>` : ""}
 
+<section><div class="wrap" style="max-width:960px"><div class="card" style="flex-direction:row;gap:28px;align-items:center;flex-wrap:wrap">
+<img class="founder-photo" src="/assets/jacob.webp" width="300" height="420" alt="Jacob Isah, founder of NEXODE" loading="lazy" decoding="async">
+<div style="flex:1;min-width:240px"><span class="eyebrow">Meet the founder</span><h2 style="margin:6px 0 8px">Jacob Isah</h2><p>Jacob is a software engineer and technical writer with five years of experience. He has trained more than 100 learners, online and in person, and leads NEXODE's direction across the Academy and Labs.</p><a class="link-arrow" href="/about">About NEXODE ${I.arrow}</a></div>
+</div></div></section>
+
 ${closingCta()}`;
   return { title: null, description: SITE.description, body, jsonld: [ORG_LD, { "@context": "https://schema.org", "@type": "WebSite", name: "NEXODE", url: SITE.url }] };
 }
@@ -128,7 +133,7 @@ export function about() {
 <div class="card reveal"><div class="icon">${I.shield}</div><h3>How we work</h3><p>Learn by doing. Be clear about what we deliver. Never promise results we can't stand behind.</p></div>
 </div></div></section>
 <section><div class="wrap" style="max-width:860px">${head("Leadership", "Founder", "")}
-<div class="card"><div class="instructor"><div class="avatar" aria-hidden="true">JI</div><div><h3 style="margin-bottom:2px">Jacob Isah</h3><p style="margin-bottom:10px;color:var(--blue-ink);font-weight:600">Founder</p><p>Jacob is a software engineer and technical writer with five years of experience. He has trained more than 100 learners and leads NEXODE's direction across the Academy and Labs.</p></div></div></div>
+<div class="card"><div class="instructor"><img class="founder-photo" src="/assets/jacob.webp" width="300" height="420" alt="Jacob Isah, founder of NEXODE" loading="lazy" decoding="async"><div><h3 style="margin-bottom:2px">Jacob Isah</h3><p style="margin-bottom:10px;color:var(--blue-ink);font-weight:600">Founder</p><p>Jacob is a software engineer and technical writer with five years of experience. He has trained more than 100 learners and leads NEXODE's direction across the Academy and Labs.</p></div></div></div>
 </div></section>
 ${closingCta()}`;
   return { title: "About", description: "NEXODE is a Nigerian technology company with two divisions: NEXODE Academy for practical tech training and NEXODE Labs for websites, apps and software.", body, jsonld: [ORG_LD, crumbLd([["/", "Home"], ["/about", "About"]])] };
@@ -152,6 +157,11 @@ export function academy({ now }) {
 <div class="grid g2" style="gap:14px">${LEARNING_STEPS.slice(0, 4).map(([t, d]) => `<div class="card" style="padding:20px"><h3 style="font-size:1.02rem">${t}</h3><p style="font-size:.92rem">${d}</p></div>`).join("")}</div>
 </div></div></section>
 <section class="section-sm"><div class="wrap"><div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--blue-50);border-color:var(--blue-100)"><div><span class="pill" style="margin-bottom:8px">New · Ages 6 to 17</span><h3 style="margin-bottom:4px">NEXODE Kids: live coding classes for children and teens</h3><p style="margin:0;color:var(--text)">Games, websites and apps, in small groups or 1-on-1, timed around school. Free trial class.</p></div><a class="btn btn-primary" href="/academy/kids">Explore NEXODE Kids</a></div></div></section>
+<section><div class="wrap"><div class="grid g2" style="gap:44px;align-items:center">
+<figure class="photo reveal"><img src="/assets/ibeju-lekki-class.webp" width="960" height="540" alt="Jacob Isah standing with a group of programme participants in a training room" loading="lazy" decoding="async"><figcaption>Jacob Isah (centre) with participants of the Ibeju-Lekki Career Accelerator Programme in Lagos, where he facilitated training sessions in 2026.</figcaption></figure>
+<div>${head("In the classroom", "Hands-on training for groups", "Our founder, Jacob Isah, has facilitated in-person tech training for groups, including sessions on the Ibeju-Lekki Career Accelerator Programme in Lagos. We bring the same hands-on approach to our classes and to training for teams.")}
+<a class="btn btn-outline" href="/contact?topic=team">Ask about team training</a></div>
+</div></div></section>
 <section class="section-sm"><div class="wrap"><div class="cta-band" style="grid-template-columns:1.4fr 1fr;align-items:center">
 <div><span class="eyebrow" style="color:#8DC2FF">For organisations</span><h2>Training for your team</h2><p>We run practical, branded training for companies, schools, NGOs and government agencies, in data, AI and digital skills.</p></div>
 <div class="btns"><a class="btn btn-light" href="/contact?topic=team">Request a proposal</a></div></div></div></section>`;
@@ -268,6 +278,10 @@ export function howLearningWorks() {
   const body = `${pageHero({ crumb: [["/", "Home"], ["/academy", "Academy"], ["/academy/how-learning-works", "How learning works"]], eyebrow: "NEXODE Academy", title: "How learning works", lead: "Short lessons, practice, projects and feedback, with support from enrolment to your final project." })}
 <section><div class="wrap"><div class="grid g3">
 ${LEARNING_STEPS.map(([t, d], i) => `<div class="card reveal"><div class="icon">${[I.play, I.live, I.pencil, I.briefcase, I.target, I.chat][i]}</div><h3>${t}</h3><p>${d}</p></div>`).join("")}
+</div></div></section>
+<section class="section-sm"><div class="wrap"><div class="grid g2" style="gap:44px;align-items:center">
+<figure class="photo reveal"><img src="/assets/live-class.webp" width="920" height="545" alt="Screenshot of a live online class with four participants" loading="lazy" decoding="async"><figcaption>A live online class session. Learners' names are blurred for privacy.</figcaption></figure>
+<div><h2>What a live session looks like</h2><p>Live sessions happen on a video call, so you can join from anywhere with a laptop and an internet connection. Bring your questions: your tutor works through examples with you and helps when you get stuck.</p></div>
 </div></div></section>
 <section class="bg-soft"><div class="wrap">${head("From enrolment to your first lesson", "What happens after you enrol", "")}
 <ol class="steps" style="grid-template-columns:repeat(4,1fr);padding:0">

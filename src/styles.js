@@ -167,6 +167,10 @@ section{padding:88px 0}
 .module h4{margin:0 0 8px;font-size:1.02rem}
 .module ul{color:var(--muted);font-size:.95rem}
 .instructor{display:flex;gap:18px;align-items:flex-start}
+.founder-photo{width:120px;height:168px;object-fit:cover;object-position:top;border-radius:14px;flex:none;background:var(--blue-50)}
+.photo{margin:0}
+.photo img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line);background:var(--blue-50)}
+.photo figcaption{font-size:.88rem;color:var(--muted);margin-top:10px;line-height:1.5}
 .avatar{width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;flex:none}
 
 /* Enrol box */
@@ -302,6 +306,7 @@ section{padding:88px 0}
   .nav-open .menu .mobile-cta a{justify-content:center;color:#fff;background:var(--blue-ink);border-radius:10px;padding:16px}
   .hero-grid,.detail-grid{grid-template-columns:1fr}
   .sticky{position:static}
+  .instructor{flex-wrap:wrap}
   .g4{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(4,1fr)}
   .steps[style]{grid-template-columns:repeat(3,1fr)!important}
