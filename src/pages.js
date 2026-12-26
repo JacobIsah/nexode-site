@@ -135,6 +135,10 @@ export function about() {
 <section><div class="wrap" style="max-width:860px">${head("Leadership", "Founder", "")}
 <div class="card"><div class="instructor"><img class="founder-photo" src="/assets/jacob.webp" width="300" height="420" alt="Jacob Isah, founder of NEXODE" loading="lazy" decoding="async"><div><h3 style="margin-bottom:2px">Jacob Isah</h3><p style="margin-bottom:10px;color:var(--blue-ink);font-weight:600">Founder</p><p>Jacob is a software engineer and technical writer with five years of experience. He has trained more than 100 learners and leads NEXODE's direction across the Academy and Labs.</p></div></div></div>
 </div></section>
+<section class="bg-soft"><div class="wrap"><div class="grid g2" style="gap:44px;align-items:center">
+<figure class="photo reveal"><img src="/assets/osca-volunteer.webp" width="960" height="639" alt="Volunteers checking in attendees at an event registration desk" loading="lazy" decoding="async"><figcaption>Jacob (second from left) volunteering on the registration desk at an Open Source Community Africa (OSCA) event. Photo: IjeWorks.</figcaption></figure>
+<div>${head("Community", "Part of the open source community", "Jacob organises a local chapter of Open Source Community Africa (OSCA) and volunteers at OSCA events. Being part of the wider tech community keeps our teaching close to how people actually learn and work in tech.")}</div>
+</div></div></section>
 ${closingCta()}`;
   return { title: "About", description: "NEXODE is a Nigerian technology company with two divisions: NEXODE Academy for practical tech training and NEXODE Labs for websites, apps and software.", body, jsonld: [ORG_LD, crumbLd([["/", "Home"], ["/about", "About"]])] };
 }

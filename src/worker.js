@@ -30,8 +30,8 @@ import F700 from "./assets/inter-Bold.woff2";
 import F800 from "./assets/inter-ExtraBold.woff2";
 
 // Photos are served from the site's public GitHub backup through jsDelivr, pinned to one commit so they never change.
-const PHOTO_BASE = "https://cdn.jsdelivr.net/gh/JacobIsah/nexode-site@83d47b236eeecd33603c21d5095ef38d6ed23c95/src/assets/";
-const PHOTOS = new Set(["jacob.webp", "ibeju-lekki-class.webp", "live-class.webp"]);
+const PHOTO_BASE = "https://cdn.jsdelivr.net/gh/JacobIsah/nexode-site@16c6fd650b31fd240b52d8392fdb655c47a3334b/src/assets/";
+const PHOTOS = new Set(["jacob.webp", "ibeju-lekki-class.webp", "live-class.webp", "osca-volunteer.webp"]);
 
 const ASSETS = {
   "logo.webp": [LOGO, "image/webp"], "logo-white.webp": [LOGO_WHITE, "image/webp"],
