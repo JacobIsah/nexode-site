@@ -285,7 +285,11 @@ section{padding:88px 0}
 @media (max-width:1020px){
   .menu,.bar .cta{display:none}
   .bar>nav{margin-left:0}
-  .burger{display:flex}
+  .burger{display:flex;background:var(--blue-50);border-color:#C9DBF7;color:var(--navy)}
+  .burger svg{stroke-width:2.4}
+  .site-header{position:fixed;top:0;left:0;right:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  body{padding-top:71px}
+  html{scroll-padding-top:84px}
   .nav-open .menu{display:flex;position:fixed;inset:70px 0 0 0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:12px 22px 120px;overflow:auto;margin:0}
   .nav-open .menu>li{border-bottom:1px solid var(--line)}
   .nav-open .menu a,.nav-open .menu button{padding:16px 4px;font-size:1.05rem;width:100%;justify-content:space-between;border-radius:0}
