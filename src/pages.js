@@ -203,6 +203,7 @@ export function programmePage(slug, { now, pk }) {
 <ul class="checks">${Object.values(p.plans).map((pl) => `<li>${I.check}<span><strong>${esc(pl.label)}:</strong> ${naira(pl.amount)}</span></li>`).join("")}
 <li>${I.check}<span>Pay once, securely with Paystack (card, bank transfer or USSD).</span></li>
 <li>${I.check}<span>Full refund if you cancel before your first tutor session or lesson access. No refunds after that. <a href="/refund-policy">Refund policy</a></span></li></ul></div>
+${p.tutorials ? `<div class="block"><h2>Free tutorials to get you started</h2><p>Practical guides from our blog that cover topics in this programme.</p><ul style="padding-left:20px;display:grid;gap:8px">${p.tutorials.map((t) => `<li><a href="${esc(t.url)}">${esc(t.title)}</a></li>`).join("")}</ul></div>` : ""}
 <div class="block faq"><h2>Questions</h2>${p.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
 </div>
 <aside class="sticky" aria-label="Enrol">${enrolBox(slug, p, pk, now)}</aside>

@@ -14,6 +14,7 @@ const TUTOR_PLANS = () => ({
 
 export const PROGRAMMES = {
   "data-analyst-launchpad": {
+    tutorials: [{ title: "Python Data Analysis Tutorial: 7 Steps for Beginners", url: "https://blog.nexodeschools.com/2026/07/python-data-analysis-tutorial-7-steps.html" }, { title: "Data Cleaning in Python: 7 Steps for Messy Data", url: "https://blog.nexodeschools.com/2026/07/data-cleaning-in-python-7-steps-for.html" }, { title: "Your First Data Analysis in Jupyter Notebook (With Practice CSV)", url: "https://blog.nexodeschools.com/2026/11/jupyter-first-data-analysis-learn-it-in.html" }, { title: "How to Install Jupyter Notebook on Windows 11 and 10", url: "https://blog.nexodeschools.com/2026/12/how-to-install-jupyter-notebook-on.html" }],
     title: "Data Analyst Launchpad",
     category: "Data",
     flagship: true,
@@ -92,6 +93,7 @@ export const PROGRAMMES = {
   },
 
   "python-foundations": {
+    tutorials: [{ title: "How to Install Jupyter Notebook on Windows 11 and 10", url: "https://blog.nexodeschools.com/2026/12/how-to-install-jupyter-notebook-on.html" }, { title: "What Does strip() Do in Python? The Hidden Space Bug and How to Fix It", url: "https://blog.nexodeschools.com/2026/08/what-does-strip-do-in-python-bug-it.html" }, { title: "What Is an API? Let's Watch One Actually Work", url: "https://blog.nexodeschools.com/2026/08/what-is-api-lets-watch-one-actually.html" }, { title: "Python Data Science and Machine Learning: 6 Steps to Start", url: "https://blog.nexodeschools.com/2026/07/python-data-science-and-machine.html" }],
     title: "Python Programming Foundations",
     short: "Python Foundations",
     category: "Programming",
