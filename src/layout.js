@@ -87,7 +87,7 @@ export function layout(path, body, opts = {}) {
   const canonical = SITE.url + (path === "/" ? "/" : path);
   const noindex = opts.noindex || opts.preview;
   const ld = (opts.jsonld || []).map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("");
-  return `<!DOCTYPE html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!DOCTYPE html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="p:domain_verify" content="7893eff368de40604b6614b69a06a107"/>
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : ""}
 <meta property="og:site_name" content="NEXODE"><meta property="og:type" content="${opts.ogType || "website"}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${SITE.url}/assets/og.jpg?v=${ASSET_V}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_NG">
