@@ -207,4 +207,13 @@ let pass = 0; const ok = (name) => { pass++; console.log("  ✓", name); };
   m = await say("", "ai"); assert.match(m.interactive.body.text, /₦35,000/); ok("AI for Work answer");
   globalThis.fetch = realFetch;
 }
+{
+  const { parseFeed, rssFeed } = await import("../src/resources.js");
+  const x = rssFeed(parseFeed({ feed: { entry: [
+    { title: { $t: "A & B" }, link: [{ rel: "alternate", href: "https://blog.nexodeschools.com/a.html" }], published: { $t: "2026-12-18T10:00:00Z" }, summary: { $t: "<p>Hi</p>" }, media$thumbnail: { url: "https://blogger.googleusercontent.com/img/b/X/s72-c/pic.png" } },
+    { title: { $t: "No image" }, link: [{ rel: "alternate", href: "https://blog.nexodeschools.com/b.html" }], summary: { $t: "x" } },
+  ] } }));
+  assert.match(x, /<media:content url="https:\/\/blogger\.googleusercontent\.com\/img\/b\/X\/s1200\/pic\.png" medium="image"\/>/);
+  assert.match(x, /A &amp; B/); assert.doesNotMatch(x, /No image/); ok("RSS feed has full-size images and skips posts without one");
+}
 console.log(`\n${pass} checks passed`);

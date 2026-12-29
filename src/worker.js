@@ -15,7 +15,7 @@ import { html, SITE, SECURITY_HEADERS } from "./lib.js";
 import { PROGRAMMES, PROGRAMME_ORDER } from "./content.js";
 import { thankYou, paystackWebhook } from "./checkout.js";
 import { handleForm, PROJECT_TYPES } from "./forms.js";
-import { getPosts } from "./resources.js";
+import { getPosts, rssFeed } from "./resources.js";
 import * as P from "./pages.js";
 
 import LOGO from "./assets/logo.webp";
@@ -85,6 +85,7 @@ export default {
     // Machine endpoints
     if (path === "/ads.txt") return new Response(`google.com, ${SITE.adsensePub}, DIRECT, f08c47fec0942fa0\n`, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
     if (path === "/robots.txt") return new Response(preview ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /thank-you\nDisallow: /api/\n\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    if (path === "/rss" || path === "/feed") return new Response(rssFeed(await getPosts(ctx, {}, { max: 25 })), { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
     if (path === "/sitemap.xml") return new Response(sitemap(), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
     if (path === "/favicon.ico") return Response.redirect(`${url.origin}/assets/favicon-48.png`, 301);
     if (path.startsWith("/assets/")) {
