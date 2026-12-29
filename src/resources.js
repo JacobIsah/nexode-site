@@ -8,7 +8,7 @@ export function parseFeed(j) {
   return entries.map((e) => {
     const link = (e.link || []).find((l) => l.rel === "alternate");
     const thumb = e.media$thumbnail && e.media$thumbnail.url ? e.media$thumbnail.url.replace(/\/s\d+(-c)?\//, "/w640-h360-c/").replace(/=s\d+(-c)?$/, "=w640-h360-c") : null;
-    const big = e.media$thumbnail && e.media$thumbnail.url ? e.media$thumbnail.url.replace(/\/s\d+(-c)?\//, "/s1200/").replace(/=s\d+(-c)?$/, "=s1200") : null;
+    const big = e.media$thumbnail && e.media$thumbnail.url ? e.media$thumbnail.url.replace(/\/s\d+(-c)?\//, "/s1200/").replace(/=s\d+(-c)?$/, "=s1200").replace(/(img\.youtube\.com\/vi\/[^/]+\/)(default|mqdefault)\.jpg$/, "$1hqdefault.jpg") : null;
     const text = strip((e.summary && e.summary.$t) || (e.content && e.content.$t));
     return {
       title: strip(e.title && e.title.$t),
